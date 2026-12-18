@@ -17,7 +17,9 @@
     "admin:create": "tsx scripts/create-admin.ts",
     "admin:reset-password": "tsx scripts/reset-password.ts",
     "media:placeholders": "tsx scripts/fetch-placeholders.ts",
-    "db:local": "tsx scripts/local-db.ts"
+    "db:local": "tsx scripts/local-db.ts",
+    "neon:migrate": "node scripts/neon.mjs migrate deploy",
+    "neon:seed": "node scripts/neon.mjs db seed"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
