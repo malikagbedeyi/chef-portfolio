@@ -56,6 +56,23 @@ export function cloudinaryPoster(url: string): string {
     .replace(/\.(mp4|webm|mov|m4v)(\?.*)?$/i, ".jpg");
 }
 
+/**
+ * Web-friendly sources for a video.
+ * Cloudinary uploads (often big phone clips, .mov or HEVC) are re-encoded by Cloudinary to MP4 (H.264),
+ * which every browser plays, at a sensible size: phones get a smaller 720px file, larger screens 1280px.
+ * Other videos (the demo files in /public) are served as they are.
+ */
+export function videoSources(m: Pick<MediaView, "provider" | "url">): { src: string; media?: string }[] {
+  if (m.provider === "CLOUDINARY" && m.url.includes("/video/upload/")) {
+    const at = (w: number) =>
+      m.url
+        .replace("/video/upload/", `/video/upload/vc_auto,q_auto,w_${w},c_limit/`)
+        .replace(/\.(mp4|webm|mov|m4v|avi|mkv)(\?.*)?$/i, ".mp4");
+    return [{ src: at(720), media: "(max-width: 767px)" }, { src: at(1280) }];
+  }
+  return [{ src: m.url }];
+}
+
 export function toMediaView(m: MediaRow | null | undefined): MediaView | null {
   if (!m) return null;
   const posterUrl =

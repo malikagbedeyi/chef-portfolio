@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { objectPosition, type MediaView } from "@/lib/media";
+import { objectPosition, videoSources, type MediaView } from "@/lib/media";
 import { useMotionAllowed } from "@/components/site/motion";
 import { cn } from "@/lib/cn";
 
@@ -22,7 +23,10 @@ type Props = {
  * Background / feature video. Plays silently on a loop with the poster shown first,
  * and pauses when it scrolls off-screen (and when motion is turned off).
  */
-export function Video({ media, className, autoPlay = true, loop = true, controls = false, toggle = false }: Props) {
+export function Video({ media, className, autoPlay = true, loop = true, controls = false, toggle = false, priority = false }: Props) {
+  // Above-the-fold video (the hero): fetch its still frame straight away, at high priority.
+  if (priority && media.posterUrl) preload(media.posterUrl, { as: "image", fetchPriority: "high" });
+  const sources = videoSources(media);
   const ref = useRef<HTMLVideoElement>(null);
   const motionAllowed = useMotionAllowed();
   const shouldPlay = autoPlay && motionAllowed;
@@ -34,6 +38,13 @@ export function Video({ media, className, autoPlay = true, loop = true, controls
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    // Phones only autoplay a video that is muted when play() is called. React does not write the
+    // `muted` attribute into the page's HTML, so set it here explicitly before playing.
+    if (!v.dataset.soundOn) {
+      v.defaultMuted = true;
+      v.muted = true;
+      v.setAttribute("muted", "");
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         visible.current = !!entry?.isIntersecting;
@@ -46,24 +57,36 @@ export function Video({ media, className, autoPlay = true, loop = true, controls
     return () => io.disconnect();
   }, [shouldPlay]);
 
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = muted;
+    if (muted) delete v.dataset.soundOn;
+    else v.dataset.soundOn = "1";
+  }, [muted]);
+
   return (
     <>
       <video
         ref={ref}
         className={cn("absolute inset-0 size-full object-cover", className)}
         style={{ objectPosition: objectPosition(media) }}
-        src={media.url}
+        key={media.url}
         poster={media.posterUrl ?? undefined}
         muted={muted}
         loop={loop}
         playsInline
-        preload="metadata"
+        preload={priority ? "auto" : "metadata"}
         autoPlay={shouldPlay}
         controls={controls}
         aria-label={media.alt || undefined}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-      />
+      >
+        {sources.map((s) => (
+          <source key={s.src} src={s.src} media={s.media} />
+        ))}
+      </video>
       {toggle && !controls && (
         <div className="absolute bottom-5 right-5 z-10 flex gap-2">
           <button

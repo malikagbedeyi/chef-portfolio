@@ -6,6 +6,7 @@ import Captions from "yet-another-react-lightbox/plugins/captions";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import type { GalleryItemView } from "@/lib/data";
+import { videoSources } from "@/lib/media";
 
 function toSlide(g: GalleryItemView): Slide {
   const m = g.media;
@@ -16,7 +17,10 @@ function toSlide(g: GalleryItemView): Slide {
       poster: m.posterUrl ?? undefined,
       width: m.width ?? 1920,
       height: m.height ?? 1080,
-      sources: [{ src: m.url, type: m.url.endsWith(".webm") ? "video/webm" : "video/mp4" }],
+      // Largest web-friendly version (Cloudinary uploads such as iPhone .mov clips are served as MP4).
+      sources: videoSources(m)
+        .slice(-1)
+        .map((s) => ({ src: s.src, type: s.src.endsWith(".webm") ? "video/webm" : "video/mp4" })),
       autoPlay: true,
       loop: true,
     } as Slide;
