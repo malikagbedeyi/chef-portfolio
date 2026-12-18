@@ -1,0 +1,255 @@
+{
+  "_note": "Placeholder content for the demo chef. prisma/seed.ts reads this file. The client replaces everything from the dashboard after handover. Media 'file' paths are inside /public. The code agent downloads free-licence stock photos/videos (Unsplash / Pexels) that match each 'find' description and saves them under exactly these file names, then lists the credits in public/placeholder/CREDITS.md.",
+
+  "media": [
+    { "key": "hero-video", "kind": "VIDEO", "file": "/placeholder/video/hero-plating.mp4", "poster": "/placeholder/video/hero-plating-poster.jpg", "alt": "Chef plating a dish in a dark, warm-lit kitchen", "find": "Slow, cinematic chef plating or finishing a dish, 10–25 s, landscape, 1080p, under 12 MB" },
+    { "key": "kitchen-video", "kind": "VIDEO", "file": "/placeholder/video/kitchen-flame.mp4", "poster": "/placeholder/video/kitchen-flame-poster.jpg", "alt": "Flames rising from a pan on a professional stove", "find": "Chef cooking with a pan flambé or open flame, 10–20 s, landscape, under 12 MB" },
+    { "key": "portrait", "kind": "IMAGE", "file": "/placeholder/img/chef-portrait.jpg", "alt": "Portrait of the chef in a white chef's jacket", "find": "Professional chef portrait, chef's whites, natural light, vertical" },
+    { "key": "portrait-2", "kind": "IMAGE", "file": "/placeholder/img/chef-at-work.jpg", "alt": "The chef concentrating while seasoning a dish", "find": "Chef at work at the pass, focused, horizontal" },
+    { "key": "table-setting", "kind": "IMAGE", "file": "/placeholder/img/private-dining-table.jpg", "alt": "Candle-lit private dining table set for guests", "find": "Elegant private dinner table setting, candles, evening" },
+    { "key": "event", "kind": "IMAGE", "file": "/placeholder/img/event-service.jpg", "alt": "Guests being served at a private event", "find": "Catered event or chef's table with guests" },
+    { "key": "class", "kind": "IMAGE", "file": "/placeholder/img/cooking-class.jpg", "alt": "Hands kneading fresh pasta dough on a wooden board", "find": "Cooking class, hands making pasta or dough" },
+    { "key": "yacht", "kind": "IMAGE", "file": "/placeholder/img/retreat-dining.jpg", "alt": "Outdoor dining table overlooking the sea", "find": "Outdoor / villa / yacht dining with a view" },
+    { "key": "ingredients", "kind": "IMAGE", "file": "/placeholder/img/market-ingredients.jpg", "alt": "Fresh herbs, vegetables and spices on a market table", "find": "Fresh market produce and herbs, overhead" },
+    { "key": "dish-1", "kind": "IMAGE", "file": "/placeholder/img/dish-scallops.jpg", "alt": "Seared scallops served in the shell with a rich butter sauce", "find": "Fine-dining seafood plate (scallops or similar)" },
+    { "key": "dish-2", "kind": "IMAGE", "file": "/placeholder/img/dish-lamb.jpg", "alt": "Roasted lamb with glazed vegetables", "find": "Fine-dining meat main course" },
+    { "key": "dish-3", "kind": "IMAGE", "file": "/placeholder/img/dish-jollof.jpg", "alt": "Smoky rice dish served in an elegant bowl", "find": "Elevated rice dish / West African inspired plating" },
+    { "key": "dish-4", "kind": "IMAGE", "file": "/placeholder/img/dish-fish.jpg", "alt": "Grilled fish with citrus and charred greens", "find": "Grilled whole or fillet fish, fine plating" },
+    { "key": "dish-5", "kind": "IMAGE", "file": "/placeholder/img/dish-salad.jpg", "alt": "Colourful heirloom tomato salad", "find": "Fine-dining salad / vegetable starter" },
+    { "key": "dish-6", "kind": "IMAGE", "file": "/placeholder/img/dish-dessert.jpg", "alt": "Chocolate dessert with berries and cream", "find": "Plated dessert, fine dining" },
+    { "key": "dish-7", "kind": "IMAGE", "file": "/placeholder/img/dish-pasta.jpg", "alt": "Hand-made pasta with brown butter and sage", "find": "Plated fresh pasta" },
+    { "key": "dish-8", "kind": "IMAGE", "file": "/placeholder/img/dish-tart.jpg", "alt": "Fruit tart with glossy glaze", "find": "Pastry or tart dessert" },
+    { "key": "gallery-1", "kind": "IMAGE", "file": "/placeholder/img/gallery-pass.jpg", "alt": "Plates lined up at the kitchen pass", "find": "Restaurant kitchen pass with plates" },
+    { "key": "gallery-2", "kind": "IMAGE", "file": "/placeholder/img/gallery-knife.jpg", "alt": "Chef slicing vegetables with a knife", "find": "Close-up knife work" },
+    { "key": "gallery-3", "kind": "IMAGE", "file": "/placeholder/img/gallery-team.jpg", "alt": "Kitchen team working together during service", "find": "Kitchen brigade in service" },
+    { "key": "gallery-4", "kind": "IMAGE", "file": "/placeholder/img/gallery-wine.jpg", "alt": "Glasses of wine on a dinner table", "find": "Wine pairing at dinner" },
+    { "key": "gallery-5", "kind": "IMAGE", "file": "/placeholder/img/gallery-garnish.jpg", "alt": "Tweezers placing a garnish on a plate", "find": "Garnishing with tweezers, macro" },
+    { "key": "gallery-6", "kind": "IMAGE", "file": "/placeholder/img/gallery-bread.jpg", "alt": "Fresh bread out of the oven", "find": "Fresh baked bread" },
+    { "key": "avatar-1", "kind": "IMAGE", "file": "/placeholder/img/avatar-1.jpg", "alt": "Guest portrait", "find": "Small headshot, smiling woman" },
+    { "key": "avatar-2", "kind": "IMAGE", "file": "/placeholder/img/avatar-2.jpg", "alt": "Guest portrait", "find": "Small headshot, smiling man" },
+    { "key": "avatar-3", "kind": "IMAGE", "file": "/placeholder/img/avatar-3.jpg", "alt": "Guest portrait", "find": "Small headshot, professional woman" },
+    { "key": "og-image", "kind": "IMAGE", "file": "/placeholder/img/og-share.jpg", "alt": "Elias Moreau — Private Chef", "find": "Make this yourself: 1200×630 crop of the hero poster or a dish photo" }
+  ],
+
+  "site": {
+    "siteName": "Elias Moreau",
+    "chefName": "Elias Moreau",
+    "chefTitle": "Private Chef & Culinary Director",
+    "tagline": "Seasonal cooking, told one plate at a time.",
+    "shortBio": "Chef Elias Moreau creates private dining experiences that bring together classic French technique, West African flavour and the best of each season's produce.",
+    "logoText": "ELIAS MOREAU",
+    "chefPortrait": "portrait",
+    "email": "bookings@eliasmoreau.example",
+    "phone": "+234 801 234 5678",
+    "whatsapp": "2348012345678",
+    "location": "Lagos · London · Available worldwide",
+    "address": "Studio Kitchen, 14 Admiralty Way, Lekki Phase 1, Lagos",
+    "mapUrl": "",
+    "responseTimeText": "Every enquiry receives a personal reply within 24 hours.",
+    "socials": [
+      { "platform": "instagram", "url": "https://instagram.com/" },
+      { "platform": "tiktok", "url": "https://tiktok.com/" },
+      { "platform": "youtube", "url": "https://youtube.com/" }
+    ],
+    "seoTitle": "Elias Moreau — Private Chef & Culinary Director",
+    "seoDescription": "Private dining, events and culinary experiences by Chef Elias Moreau. Seasonal menus, refined technique and warm hospitality in Lagos, London and beyond.",
+    "ogImage": "og-image",
+    "announcementEnabled": true,
+    "announcementText": "Now booking festive private dinners for December.",
+    "announcementLink": "/contact",
+    "footerText": "Private dining, events and culinary experiences — crafted around you.",
+    "copyrightName": "Elias Moreau Culinary"
+  },
+
+  "theme": {
+    "presetName": "Ivory & Olive",
+    "background": "#FAF7F2", "surface": "#FFFFFF", "text": "#1C1A17", "mutedText": "#6B645B",
+    "primary": "#2F4A3A", "onPrimary": "#FAF7F2", "accent": "#C8873A", "border": "#E7E0D5",
+    "headingFont": "fraunces", "bodyFont": "manrope", "radius": "soft", "buttonStyle": "solid", "animations": true
+  },
+
+  "themePresets": [
+    { "presetName": "Ivory & Olive", "background": "#FAF7F2", "surface": "#FFFFFF", "text": "#1C1A17", "mutedText": "#6B645B", "primary": "#2F4A3A", "onPrimary": "#FAF7F2", "accent": "#C8873A", "border": "#E7E0D5", "headingFont": "fraunces", "bodyFont": "manrope" },
+    { "presetName": "Terracotta Kitchen", "background": "#FBF6F1", "surface": "#FFFFFF", "text": "#2A1E18", "mutedText": "#76655A", "primary": "#B4532A", "onPrimary": "#FFF8F2", "accent": "#3E5C4B", "border": "#EBDDD1", "headingFont": "cormorant", "bodyFont": "inter" },
+    { "presetName": "Coastal", "background": "#F6F8F8", "surface": "#FFFFFF", "text": "#14222B", "mutedText": "#5A6B75", "primary": "#1F4E6B", "onPrimary": "#F4F9FB", "accent": "#D79B4A", "border": "#DCE5E8", "headingFont": "playfair", "bodyFont": "dmsans" },
+    { "presetName": "Champagne", "background": "#FFFDF8", "surface": "#FFFFFF", "text": "#1E1B16", "mutedText": "#716A5E", "primary": "#1E1B16", "onPrimary": "#FFFDF8", "accent": "#B8964E", "border": "#ECE6D8", "headingFont": "bodoni", "bodyFont": "jost" },
+    { "presetName": "Charcoal & Brass", "background": "#121110", "surface": "#1C1A18", "text": "#F3EEE6", "mutedText": "#A59D91", "primary": "#C9A25E", "onPrimary": "#121110", "accent": "#C9A25E", "border": "#2E2B27", "headingFont": "cormorant", "bodyFont": "manrope" }
+  ],
+
+  "nav": [
+    { "label": "About", "href": "/about" },
+    { "label": "Menus", "href": "/menus" },
+    { "label": "Experiences", "href": "/experiences" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Press", "href": "/press" },
+    { "label": "Book the Chef", "href": "/contact", "isButton": true }
+  ],
+
+  "stats": [
+    { "value": "14", "label": "Years in professional kitchens" },
+    { "value": "600+", "label": "Private dinners served" },
+    { "value": "9", "label": "Countries cooked in" },
+    { "value": "2", "label": "Culinary awards" }
+  ],
+
+  "dishCategories": [
+    { "name": "To Begin", "slug": "to-begin", "description": "Small plates and starters to open the table." },
+    { "name": "From the Sea", "slug": "from-the-sea", "description": "Fish and shellfish, cooked with restraint." },
+    { "name": "From the Land", "slug": "from-the-land", "description": "Slow-cooked meats and seasonal vegetables." },
+    { "name": "Sweet Endings", "slug": "sweet-endings", "description": "Desserts and pastry." }
+  ],
+
+  "dishes": [
+    { "name": "Seared Scallops, Scotch Bonnet Beurre Blanc", "slug": "seared-scallops", "category": "from-the-sea", "media": "dish-1", "description": "Hand-dived scallops, charred spring onion and a gently spiced butter sauce.", "story": "A dish that marries the classic French beurre blanc with the warmth of scotch bonnet — the plate that started my signature menu.", "dietary": ["Gluten-free"], "isSignature": true, "isFeatured": true },
+    { "name": "Slow-Roasted Lamb Shoulder", "slug": "slow-roasted-lamb", "category": "from-the-land", "media": "dish-2", "description": "Twelve-hour lamb, suya spice crust, glazed carrots and lamb jus.", "story": "Cooked overnight and finished with a suya crust inspired by the grills of Lagos.", "dietary": [], "isSignature": true, "isFeatured": true },
+    { "name": "Smoked Party Jollof, Reimagined", "slug": "smoked-jollof", "category": "from-the-land", "media": "dish-3", "description": "Wood-smoked jollof rice, crispy chicken skin and pickled shallots.", "story": "The smoky 'party' flavour everyone loves, served with fine-dining finish.", "dietary": ["Dairy-free"], "isSignature": true, "isFeatured": true },
+    { "name": "Grilled Croaker, Citrus & Charred Greens", "slug": "grilled-croaker", "category": "from-the-sea", "media": "dish-4", "description": "Line-caught croaker, blood orange, charred greens and pepper oil.", "dietary": ["Gluten-free", "Dairy-free"], "isSignature": false, "isFeatured": true },
+    { "name": "Heirloom Tomato & Burrata", "slug": "heirloom-tomato-burrata", "category": "to-begin", "media": "dish-5", "description": "Heirloom tomatoes, burrata, basil oil and toasted seeds.", "dietary": ["Vegetarian"], "isSignature": false, "isFeatured": false },
+    { "name": "Dark Chocolate Cremeux", "slug": "chocolate-cremeux", "category": "sweet-endings", "media": "dish-6", "description": "70% chocolate cremeux, hibiscus berries and vanilla cream.", "dietary": ["Vegetarian"], "isSignature": true, "isFeatured": true },
+    { "name": "Hand-Rolled Pasta, Brown Butter & Sage", "slug": "hand-rolled-pasta", "category": "to-begin", "media": "dish-7", "description": "Fresh egg pasta, brown butter, crispy sage and aged parmesan.", "dietary": ["Vegetarian"], "isSignature": false, "isFeatured": false },
+    { "name": "Mango & Passion Fruit Tart", "slug": "mango-passion-tart", "category": "sweet-endings", "media": "dish-8", "description": "Buttery pastry, mango curd and fresh passion fruit.", "dietary": ["Vegetarian"], "isSignature": false, "isFeatured": false }
+  ],
+
+  "services": [
+    { "title": "Private Dining", "slug": "private-dining", "media": "table-setting", "summary": "A multi-course tasting menu cooked and served in your home.", "description": "From the first canapé to the last petit four, I design a menu around your guests, the season and the occasion. My team handles the shopping, cooking, service and clean-up, so you can simply enjoy your evening.", "priceLabel": "Price on request", "duration": "4–5 hours", "guests": "2–20 guests", "includes": ["Personal menu consultation", "Seasonal tasting menu", "Professional service staff", "Full kitchen clean-up"], "ctaLabel": "Plan a dinner" },
+    { "title": "Events & Celebrations", "slug": "events", "media": "event", "summary": "Weddings, launches and milestone celebrations, catered with care.", "description": "Bowl food, grazing tables or plated dinners for larger gatherings. I work with your planner and venue to deliver a menu that feels personal at any size.", "priceLabel": "Price on request", "duration": "Flexible", "guests": "20–250 guests", "includes": ["Menu tasting for the hosts", "Event-day kitchen team", "Dietary and allergy planning", "Coordination with your planner"], "ctaLabel": "Discuss your event" },
+    { "title": "Cooking Classes", "slug": "cooking-classes", "media": "class", "summary": "Hands-on classes for small groups, at home or in my studio kitchen.", "description": "Learn the techniques behind my signature dishes — from fresh pasta to the perfect sauce — then sit down together to enjoy what you made.", "priceLabel": "From $150 per guest", "duration": "3 hours", "guests": "4–10 guests", "includes": ["All ingredients and equipment", "Printed recipe cards", "Lunch or dinner with wine pairing"], "ctaLabel": "Book a class" },
+    { "title": "Villa & Retreat Chef", "slug": "retreat-chef", "media": "yacht", "summary": "A resident chef for your holiday villa, yacht or retreat.", "description": "Daily breakfasts, relaxed lunches and memorable dinners for your stay, built around local markets and your group's tastes.", "priceLabel": "Price on request", "duration": "3 days and longer", "guests": "Up to 16 guests", "includes": ["Daily menu planning", "Local market sourcing", "All meals cooked on site"], "ctaLabel": "Check availability" }
+  ],
+
+  "galleryCategories": [
+    { "name": "Plates", "slug": "plates" },
+    { "name": "Kitchen", "slug": "kitchen" },
+    { "name": "Events", "slug": "events" }
+  ],
+
+  "gallery": [
+    { "media": "dish-1", "title": "Seared scallops", "category": "plates", "isFeatured": true },
+    { "media": "gallery-1", "title": "At the pass", "category": "kitchen", "isFeatured": true },
+    { "media": "dish-6", "title": "Chocolate cremeux", "category": "plates", "isFeatured": true },
+    { "media": "kitchen-video", "title": "Fire and flavour", "category": "kitchen", "isFeatured": true },
+    { "media": "table-setting", "title": "Private dinner, Ikoyi", "category": "events", "isFeatured": true },
+    { "media": "gallery-2", "title": "Knife work", "category": "kitchen", "isFeatured": false },
+    { "media": "dish-2", "title": "Lamb shoulder", "category": "plates", "isFeatured": true },
+    { "media": "gallery-3", "title": "Saturday service", "category": "kitchen", "isFeatured": false },
+    { "media": "gallery-4", "title": "Wine pairing", "category": "events", "isFeatured": false },
+    { "media": "gallery-5", "title": "Final touches", "category": "plates", "isFeatured": false },
+    { "media": "event", "title": "Launch dinner", "category": "events", "isFeatured": false },
+    { "media": "gallery-6", "title": "Morning bread", "category": "kitchen", "isFeatured": false },
+    { "media": "dish-3", "title": "Smoked jollof", "category": "plates", "isFeatured": false },
+    { "media": "dish-4", "title": "Grilled croaker", "category": "plates", "isFeatured": false }
+  ],
+
+  "testimonials": [
+    { "quote": "Elias turned our anniversary into the best meal we have ever had — and we never left our own dining room.", "author": "Adaora N.", "role": "Private dinner for 8, Ikoyi", "avatar": "avatar-1", "rating": 5 },
+    { "quote": "Calm, organised and incredibly talented. Our guests are still talking about the jollof.", "author": "James O.", "role": "Product launch for 120 guests", "avatar": "avatar-2", "rating": 5 },
+    { "quote": "The cooking class was the highlight of our team retreat. Practical, fun and delicious.", "author": "Sarah K.", "role": "Team cooking class", "avatar": "avatar-3", "rating": 5 }
+  ],
+
+  "press": [
+    { "type": "AWARD", "outlet": "West Africa Culinary Awards", "title": "Private Chef of the Year", "date": "2025-11-01" },
+    { "type": "PRESS", "outlet": "The Food Journal", "title": "The chefs redefining private dining", "quote": "Moreau cooks with the confidence of a classicist and the curiosity of a traveller.", "url": "https://example.com", "date": "2025-06-12" },
+    { "type": "FEATURE", "outlet": "Lagos Living Magazine", "title": "Inside the kitchen of Elias Moreau", "url": "https://example.com", "date": "2024-09-03" },
+    { "type": "AWARD", "outlet": "Taste of the City Festival", "title": "Best Signature Dish", "date": "2023-04-20" },
+    { "type": "PRESS", "outlet": "Weekend Table", "title": "Ten chefs to book this festive season", "url": "https://example.com", "date": "2024-12-01" }
+  ],
+
+  "timeline": [
+    { "year": "2011", "title": "Culinary training", "place": "Culinary school, Lyon", "description": "Trained in classic French technique and pastry.", "media": "gallery-2" },
+    { "year": "2013–2017", "title": "Sous Chef", "place": "Fine-dining restaurant, London", "description": "Ran a brigade of twelve and helped earn the restaurant its first major guide listing.", "media": "gallery-3" },
+    { "year": "2018", "title": "Return to Lagos", "place": "Lagos, Nigeria", "description": "Began cooking private dinners that blend French craft with West African flavour.", "media": "ingredients" },
+    { "year": "2021", "title": "Studio Kitchen opens", "place": "Lekki, Lagos", "description": "Opened a studio kitchen for tastings, classes and recipe development.", "media": "class" },
+    { "year": "2025", "title": "Private Chef of the Year", "place": "West Africa Culinary Awards", "description": "Recognised for creativity and service in private dining.", "media": "portrait-2" }
+  ],
+
+  "faqs": [
+    { "question": "How far in advance should I book?", "answer": "For private dinners, two to four weeks is ideal. Events and weddings are usually booked three to six months ahead. Short-notice requests are always welcome — just ask." },
+    { "question": "Can you cater for allergies and dietary needs?", "answer": "Yes. Every menu is written for your guests, and allergies, religious requirements and preferences are planned in from the start." },
+    { "question": "What do I need to provide?", "answer": "A working kitchen and a table. We bring ingredients, equipment, serving staff and leave the kitchen spotless." },
+    { "question": "Do you travel?", "answer": "Yes — I regularly cook in London, across Nigeria and for villas and retreats worldwide. Travel costs are quoted separately." },
+    { "question": "How is pricing worked out?", "answer": "Pricing depends on the number of guests, courses, ingredients and staff. After a short call I send a clear, itemised proposal." }
+  ],
+
+  "pages": {
+    "HOME": {
+      "title": "Home",
+      "seoTitle": "Elias Moreau — Private Chef & Culinary Director",
+      "seoDescription": "Private dining, events and culinary experiences by Chef Elias Moreau.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Opening video", "eyebrow": "Private Chef · Lagos & London", "heading": "Cooking that turns dinner into a memory.", "subheading": "Seasonal tasting menus, private events and culinary experiences — cooked and served wherever you are.", "media": "hero-video", "ctaLabel": "Book the Chef", "ctaHref": "/contact", "cta2Label": "View menus", "cta2Href": "/menus", "background": "MEDIA", "data": { "overlayOpacity": 0.45, "textAlign": "left", "showScrollHint": true } },
+        { "type": "PRESS_STRIP", "adminLabel": "As featured in", "eyebrow": "As featured in" },
+        { "type": "INTRO", "adminLabel": "Welcome", "eyebrow": "Welcome", "heading": "Classic technique. West African soul.", "body": "I cook the way I like to eat — generous, seasonal and full of flavour. Every menu starts with a conversation about you, your guests and the moment you want to create.\n\nFrom intimate dinners at home to celebrations for hundreds, my team and I take care of everything so you can be a guest at your own table.", "media": "portrait", "ctaLabel": "My story", "ctaHref": "/about", "layout": "image-right" },
+        { "type": "SIGNATURE_DISHES", "adminLabel": "Signature dishes", "eyebrow": "Signature plates", "heading": "A taste of the menu", "subheading": "A few of the dishes guests ask for again and again.", "ctaLabel": "See all menus", "ctaHref": "/menus", "data": { "limit": 6 } },
+        { "type": "STATS", "adminLabel": "Numbers", "background": "PRIMARY" },
+        { "type": "SERVICES", "adminLabel": "Experiences", "eyebrow": "Experiences", "heading": "Ways to work with me", "ctaLabel": "All experiences", "ctaHref": "/experiences" },
+        { "type": "VIDEO_FEATURE", "adminLabel": "Kitchen video", "eyebrow": "Behind the pass", "heading": "Fire, patience and good produce.", "media": "kitchen-video", "data": { "autoplay": true } },
+        { "type": "GALLERY_PREVIEW", "adminLabel": "Gallery preview", "eyebrow": "Gallery", "heading": "From the kitchen", "ctaLabel": "Open the gallery", "ctaHref": "/gallery", "data": { "limit": 8 } },
+        { "type": "TESTIMONIALS", "adminLabel": "Guest reviews", "eyebrow": "Kind words", "heading": "What guests say", "background": "SURFACE" },
+        { "type": "CTA_BANNER", "adminLabel": "Booking banner", "heading": "Planning a dinner or an event?", "subheading": "Tell me about your date, your guests and your ideas. I reply personally within 24 hours.", "media": "table-setting", "ctaLabel": "Start your booking", "ctaHref": "/contact", "background": "MEDIA" }
+      ]
+    },
+    "ABOUT": {
+      "title": "About",
+      "seoTitle": "About Chef Elias Moreau",
+      "seoDescription": "The story, training and philosophy of Chef Elias Moreau.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Page header", "eyebrow": "About", "heading": "A chef shaped by two kitchens.", "subheading": "Trained in France, raised on the flavours of West Africa.", "media": "portrait-2", "background": "MEDIA", "data": { "overlayOpacity": 0.4, "height": "medium" } },
+        { "type": "SPLIT_FEATURE", "adminLabel": "My story", "eyebrow": "My story", "heading": "It started in my grandmother's kitchen.", "body": "Long before culinary school, I learned to cook beside my grandmother — measuring by smell, by sound and by taste. Years later, in the kitchens of Lyon and London, I learned discipline, precision and respect for every ingredient.\n\nToday my cooking brings those two worlds together: honest flavour, refined technique and hospitality that makes people feel at home.", "media": "portrait", "layout": "image-left" },
+        { "type": "QUOTE", "adminLabel": "Philosophy quote", "heading": "Good food is generous. It should make people lean in, slow down and talk to each other.", "subheading": "Elias Moreau", "background": "SURFACE" },
+        { "type": "TIMELINE", "adminLabel": "Career journey", "eyebrow": "Journey", "heading": "Kitchens along the way" },
+        { "type": "SPLIT_FEATURE", "adminLabel": "Philosophy", "eyebrow": "Philosophy", "heading": "Season first. Always.", "body": "I build menus from what is best at the market that week. That means working closely with farmers, fishermen and small producers — and changing the menu when nature changes it for me.", "media": "ingredients", "layout": "image-right" },
+        { "type": "STATS", "adminLabel": "Numbers", "background": "PRIMARY" },
+        { "type": "CTA_BANNER", "adminLabel": "Booking banner", "heading": "Let's cook for your table.", "ctaLabel": "Get in touch", "ctaHref": "/contact" }
+      ]
+    },
+    "MENUS": {
+      "title": "Menus",
+      "seoTitle": "Menus & Signature Dishes — Elias Moreau",
+      "seoDescription": "Sample menus and signature dishes from Chef Elias Moreau.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Page header", "eyebrow": "Menus", "heading": "Sample menus & signature dishes", "subheading": "Every menu is written for you. These dishes show the style — your evening will be built around your guests and the season.", "media": "dish-1", "background": "MEDIA", "data": { "overlayOpacity": 0.45, "height": "medium" } },
+        { "type": "SIGNATURE_DISHES", "adminLabel": "All dishes by category", "heading": "The menu", "data": { "mode": "all-by-category", "showFilters": true } },
+        { "type": "CTA_BANNER", "adminLabel": "Booking banner", "heading": "Have dietary needs or a special request?", "subheading": "Every menu can be adapted.", "ctaLabel": "Ask the chef", "ctaHref": "/contact" }
+      ]
+    },
+    "EXPERIENCES": {
+      "title": "Experiences",
+      "seoTitle": "Private Dining, Events & Classes — Elias Moreau",
+      "seoDescription": "Private dining, events, cooking classes and villa chef services.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Page header", "eyebrow": "Experiences", "heading": "Private dining, events and more", "subheading": "Choose the experience that fits your occasion.", "media": "event", "background": "MEDIA", "data": { "overlayOpacity": 0.45, "height": "medium" } },
+        { "type": "SERVICES", "adminLabel": "All experiences", "data": { "mode": "all-detailed" } },
+        { "type": "FAQ", "adminLabel": "Questions", "eyebrow": "Questions", "heading": "Good to know" },
+        { "type": "CTA_BANNER", "adminLabel": "Booking banner", "heading": "Not sure which one fits?", "subheading": "Tell me about your plans and I'll suggest the best option.", "ctaLabel": "Send an enquiry", "ctaHref": "/contact" }
+      ]
+    },
+    "GALLERY": {
+      "title": "Gallery",
+      "seoTitle": "Gallery — Elias Moreau",
+      "seoDescription": "Photos and videos from the kitchen, the table and events.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Page header", "eyebrow": "Gallery", "heading": "Plates, people and the kitchen in between", "background": "DEFAULT", "data": { "height": "small" } },
+        { "type": "GALLERY_PREVIEW", "adminLabel": "Full gallery", "data": { "mode": "all", "showFilters": true } }
+      ]
+    },
+    "PRESS": {
+      "title": "Press",
+      "seoTitle": "Press & Awards — Elias Moreau",
+      "seoDescription": "Press coverage and awards for Chef Elias Moreau.",
+      "sections": [
+        { "type": "HERO", "adminLabel": "Page header", "eyebrow": "Press & Awards", "heading": "In the press", "background": "DEFAULT", "data": { "height": "small" } },
+        { "type": "PRESS_STRIP", "adminLabel": "Press list", "data": { "mode": "all-detailed" } },
+        { "type": "TESTIMONIALS", "adminLabel": "Guest reviews", "eyebrow": "Guests", "heading": "And from the table", "background": "SURFACE" }
+      ]
+    },
+    "CONTACT": {
+      "title": "Contact",
+      "seoTitle": "Book Chef Elias Moreau",
+      "seoDescription": "Enquire about private dining, events and classes.",
+      "sections": [
+        { "type": "CONTACT_DETAILS", "adminLabel": "Contact & booking form", "eyebrow": "Book the Chef", "heading": "Tell me about your occasion", "subheading": "Share a few details and I'll reply personally with ideas and availability.", "media": "table-setting", "data": { "successMessage": "Thank you — your enquiry has been received. I'll be in touch within 24 hours.", "showWhatsApp": true, "showMap": false } },
+        { "type": "FAQ", "adminLabel": "Questions", "eyebrow": "Questions", "heading": "Before you book", "background": "SURFACE" }
+      ]
+    }
+  }
+}

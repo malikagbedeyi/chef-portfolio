@@ -1,0 +1,452 @@
+// Chef Portfolio — content model
+// Every piece of text, colour, image and video on the public site lives in these tables,
+// so the owner can change it from the /admin dashboard without touching code.
+//
+// Prisma 7: the connection URL lives in prisma.config.ts (not here),
+// and the client is generated into lib/generated/prisma (git-ignored).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────
+
+enum AdminRole {
+  OWNER // can manage other admin users
+  EDITOR // can edit content only
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+enum MediaProvider {
+  CLOUDINARY // uploaded through the dashboard in production
+  LOCAL // file inside /public (seed placeholders, or dev uploads when Cloudinary is not configured)
+  EXTERNAL // full URL to another host
+}
+
+enum PageSlug {
+  HOME
+  ABOUT
+  MENUS
+  EXPERIENCES
+  GALLERY
+  PRESS
+  CONTACT
+}
+
+enum SectionType {
+  HERO // big opening block: video or image background, heading, sub-heading, 2 buttons
+  INTRO // short welcome text with portrait image
+  SIGNATURE_DISHES // pulls featured Dish rows
+  SERVICES // pulls featured Service rows
+  STATS // pulls visible Stat rows
+  GALLERY_PREVIEW // pulls featured GalleryItem rows
+  TESTIMONIALS // pulls visible Testimonial rows
+  PRESS_STRIP // pulls visible PressItem rows (logos marquee)
+  TIMELINE // pulls visible TimelineEntry rows
+  SPLIT_FEATURE // text on one side, image/video on the other (philosophy, story...)
+  QUOTE // one large quote with attribution
+  VIDEO_FEATURE // full-width video with heading
+  FAQ // pulls visible Faq rows
+  CTA_BANNER // call-to-action band
+  CONTACT_DETAILS // contact info + inquiry form
+  RICH_TEXT // free text block
+}
+
+enum SectionBackground {
+  DEFAULT // theme background colour
+  SURFACE // theme surface colour
+  PRIMARY // theme primary colour (light text)
+  MEDIA // uses the section's media as a background
+}
+
+enum PressType {
+  PRESS
+  AWARD
+  FEATURE
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  REPLIED
+  BOOKED
+  ARCHIVED
+}
+
+// ─────────────────────────────────────────────────────────────
+// Admin & audit
+// ─────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  role         AdminRole  @default(OWNER)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model AuditLog {
+  id         String     @id @default(cuid())
+  userId     String?
+  user       AdminUser? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String // e.g. "updated", "created", "deleted", "reordered"
+  entity     String // e.g. "Dish", "Theme", "Section"
+  entityId   String?
+  summary    String // plain words: "Changed hero heading on Home"
+  createdAt  DateTime   @default(now())
+
+  @@index([createdAt])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ip        String?
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Media library
+// ─────────────────────────────────────────────────────────────
+
+model Media {
+  id        String        @id @default(cuid())
+  kind      MediaKind
+  provider  MediaProvider
+  url       String
+  publicId  String? // Cloudinary public_id (needed to delete / transform)
+  posterUrl String? // still frame for videos
+  mimeType  String?
+  bytes     Int?
+  width     Int?
+  height    Int?
+  duration  Float? // seconds, videos only
+  alt       String        @default("")
+  caption   String?
+  credit    String? // photographer / source credit
+  focalX    Float         @default(50) // 0–100 %, used as object-position
+  focalY    Float         @default(50)
+  tags      String[]      @default([])
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  // back-relations (used for the "in use" check before delete)
+  siteLogo           SiteSettings[]  @relation("SiteLogo")
+  siteFavicon        SiteSettings[]  @relation("SiteFavicon")
+  siteOgImage        SiteSettings[]  @relation("SiteOgImage")
+  chefPortrait       SiteSettings[]  @relation("ChefPortrait")
+  pageOgImage        Page[]          @relation("PageOgImage")
+  sectionMedia       Section[]       @relation("SectionMedia")
+  sectionMedia2      Section[]       @relation("SectionMedia2")
+  dishMedia          Dish[]          @relation("DishMedia")
+  serviceMedia       Service[]       @relation("ServiceMedia")
+  galleryMedia       GalleryItem[]   @relation("GalleryMedia")
+  testimonialAvatar  Testimonial[]   @relation("TestimonialAvatar")
+  pressLogo          PressItem[]     @relation("PressLogo")
+  timelineMedia      TimelineEntry[] @relation("TimelineMedia")
+
+  @@index([kind, createdAt])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Site-wide settings & theme (single rows, id = "default")
+// ─────────────────────────────────────────────────────────────
+
+model SiteSettings {
+  id                  String  @id @default("default")
+  siteName            String // browser tab / logo text fallback
+  chefName            String
+  chefTitle           String // "Private Chef & Culinary Director"
+  tagline             String
+  shortBio            String
+  logoText            String? // used when no logo image
+  logoId              String?
+  logo                Media?  @relation("SiteLogo", fields: [logoId], references: [id], onDelete: SetNull)
+  faviconId           String?
+  favicon             Media?  @relation("SiteFavicon", fields: [faviconId], references: [id], onDelete: SetNull)
+  chefPortraitId      String?
+  chefPortrait        Media?  @relation("ChefPortrait", fields: [chefPortraitId], references: [id], onDelete: SetNull)
+
+  email               String
+  phone               String?
+  whatsapp            String? // international format, digits only, e.g. 2348012345678
+  location            String? // "Lagos · London · Available worldwide"
+  address             String?
+  mapUrl              String?
+  responseTimeText    String? // "I reply within 24 hours"
+
+  socials             Json    @default("[]") // [{ platform: "instagram" | "tiktok" | "youtube" | "facebook" | "x" | "linkedin", url: string }]
+
+  seoTitle            String
+  seoDescription      String
+  ogImageId           String?
+  ogImage             Media?  @relation("SiteOgImage", fields: [ogImageId], references: [id], onDelete: SetNull)
+
+  announcementEnabled Boolean @default(false)
+  announcementText    String?
+  announcementLink    String?
+
+  footerText          String?
+  copyrightName       String?
+
+  updatedAt           DateTime @updatedAt
+}
+
+model Theme {
+  id           String  @id @default("default")
+  presetName   String  @default("Ivory & Olive")
+  // colours (hex)
+  background   String  @default("#FAF7F2")
+  surface      String  @default("#FFFFFF")
+  text         String  @default("#1C1A17")
+  mutedText    String  @default("#6B645B")
+  primary      String  @default("#2F4A3A")
+  onPrimary    String  @default("#FAF7F2")
+  accent       String  @default("#C8873A")
+  border       String  @default("#E7E0D5")
+  // typography — keys from the curated font list in lib/fonts.ts
+  headingFont  String  @default("fraunces")
+  bodyFont     String  @default("manrope")
+  // shape & motion
+  radius       String  @default("soft") // "none" | "soft" | "round"
+  buttonStyle  String  @default("solid") // "solid" | "outline" | "pill"
+  animations   Boolean @default(true) // owner can tone down motion
+  updatedAt    DateTime @updatedAt
+}
+
+model NavItem {
+  id        String  @id @default(cuid())
+  label     String
+  href      String // "/about" or full URL
+  order     Int     @default(0)
+  isVisible Boolean @default(true)
+  isButton  Boolean @default(false) // shown as the highlighted button (e.g. "Book the Chef")
+  newTab    Boolean @default(false)
+}
+
+// ─────────────────────────────────────────────────────────────
+// Pages & sections
+// ─────────────────────────────────────────────────────────────
+
+model Page {
+  id             String    @id @default(cuid())
+  slug           PageSlug  @unique
+  title          String // used in nav & browser tab
+  seoTitle       String?
+  seoDescription String?
+  ogImageId      String?
+  ogImage        Media?    @relation("PageOgImage", fields: [ogImageId], references: [id], onDelete: SetNull)
+  isPublished    Boolean   @default(true) // when false the page returns 404 and is hidden from nav
+  sections       Section[]
+  updatedAt      DateTime  @updatedAt
+}
+
+model Section {
+  id            String            @id @default(cuid())
+  pageId        String
+  page          Page              @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type          SectionType
+  order         Int               @default(0)
+  isVisible     Boolean           @default(true)
+  adminLabel    String? // name shown in the dashboard list, e.g. "Our philosophy"
+  anchorId      String? // optional #anchor
+
+  eyebrow       String? // small label above the heading
+  heading       String?
+  subheading    String?
+  body          String? // plain text with line breaks (RICH_TEXT may use simple markdown)
+
+  mediaId       String?
+  media         Media?            @relation("SectionMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+  media2Id      String?
+  media2        Media?            @relation("SectionMedia2", fields: [media2Id], references: [id], onDelete: SetNull)
+
+  ctaLabel      String?
+  ctaHref       String?
+  cta2Label     String?
+  cta2Href      String?
+
+  background    SectionBackground @default(DEFAULT)
+  layout        String? // type-specific variant, e.g. "image-left" | "image-right" | "centered"
+  data          Json              @default("{}") // type-specific extras — see BUILD_PROMPT.md §4.3
+
+  updatedAt     DateTime          @updatedAt
+
+  @@index([pageId, order])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Collections
+// ─────────────────────────────────────────────────────────────
+
+model DishCategory {
+  id          String  @id @default(cuid())
+  name        String
+  slug        String  @unique
+  description String?
+  order       Int     @default(0)
+  isVisible   Boolean @default(true)
+  dishes      Dish[]
+}
+
+model Dish {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String
+  story       String? // longer note shown in the dish details panel
+  categoryId  String?
+  category    DishCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  mediaId     String?
+  media       Media?        @relation("DishMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+  dietary     String[]      @default([]) // "Vegetarian", "Gluten-free", ...
+  tags        String[]      @default([])
+  isSignature Boolean       @default(false)
+  isFeatured  Boolean       @default(false) // shown on Home
+  order       Int           @default(0)
+  isVisible   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  description String
+  mediaId     String?
+  media       Media?   @relation("ServiceMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+  priceLabel  String? // "From ₦850,000" or "Price on request"
+  duration    String? // "4–5 hours"
+  guests      String? // "2–20 guests"
+  includes    String[] @default([])
+  ctaLabel    String?  @default("Enquire")
+  isFeatured  Boolean  @default(true)
+  order       Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GalleryCategory {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  order     Int           @default(0)
+  isVisible Boolean       @default(true)
+  items     GalleryItem[]
+}
+
+model GalleryItem {
+  id         String           @id @default(cuid())
+  mediaId    String
+  media      Media            @relation("GalleryMedia", fields: [mediaId], references: [id], onDelete: Cascade)
+  title      String?
+  categoryId String?
+  category   GalleryCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  isFeatured Boolean          @default(false)
+  order      Int              @default(0)
+  isVisible  Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  quote      String
+  author     String
+  role       String? // "Host, private dinner for 12"
+  avatarId   String?
+  avatar     Media?   @relation("TestimonialAvatar", fields: [avatarId], references: [id], onDelete: SetNull)
+  rating     Int      @default(5)
+  isFeatured Boolean  @default(true)
+  order      Int      @default(0)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model PressItem {
+  id        String    @id @default(cuid())
+  type      PressType @default(PRESS)
+  outlet    String // publication or award body
+  title     String
+  quote     String?
+  url       String?
+  date      DateTime?
+  logoId    String?
+  logo      Media?    @relation("PressLogo", fields: [logoId], references: [id], onDelete: SetNull)
+  order     Int       @default(0)
+  isVisible Boolean   @default(true)
+  createdAt DateTime  @default(now())
+}
+
+model TimelineEntry {
+  id          String  @id @default(cuid())
+  year        String // "2014" or "2014–2017"
+  title       String
+  place       String?
+  description String
+  mediaId     String?
+  media       Media?  @relation("TimelineMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+  order       Int     @default(0)
+  isVisible   Boolean @default(true)
+}
+
+model Stat {
+  id        String  @id @default(cuid())
+  value     String // "12+", "3,000", "40"
+  label     String // "Years in professional kitchens"
+  order     Int     @default(0)
+  isVisible Boolean @default(true)
+}
+
+model Faq {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String
+  order     Int     @default(0)
+  isVisible Boolean @default(true)
+}
+
+// ─────────────────────────────────────────────────────────────
+// Inquiries from the contact / booking form
+// ─────────────────────────────────────────────────────────────
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  eventType String? // service title or "Other"
+  eventDate DateTime?
+  guests    Int?
+  location  String?
+  budget    String?
+  message   String
+  status    InquiryStatus @default(NEW)
+  notes     String? // private notes for the chef
+  ip        String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}

@@ -1,0 +1,10 @@
+import { PageView } from "@/components/site/PageView";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata() {
+  return pageMetadata("HOME", "/");
+}
+
+export default function HomePage() {
+  return <PageView slug="HOME" />;
+}
